@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Repeat Loop · home-services prototype</title>
+<meta name="claude:search" content="Repeat Loop is a student prototype of a home-services app journey. It simulates a delayed AC booking with a reschedule offer, a photo and note sent to a person who quotes a price, a WhatsApp check-in, and a 30-day reminder for a second booking. Nothing real is booked. Similar to a booking-app demo.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f3f1fb;--card:#fff;--tx:#1b1630;--mut:#6b6684;--ln:#e2def2;--pr:#6c47ff;--pr2:#a24bff;--ok:#16a34a;--wa:#075e54;--wab:#ece5dd;--wi:#fff;--wo:#d9fdd3}
+:root[data-theme="dark"]{--bg:#12101c;--card:#1d1a2e;--tx:#f1eefc;--mut:#a8a2c4;--ln:#312c4b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12101c;--card:#1d1a2e;--tx:#f1eefc;--mut:#a8a2c4;--ln:#312c4b}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.top{max-width:1020px;margin:0 auto;padding:16px 16px 4px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.brand{font-weight:800;font-size:20px;background:linear-gradient(90deg,var(--pr),var(--pr2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill{background:var(--card);border:1px solid var(--ln);border-radius:99px;padding:5px 12px;font-weight:700;font-size:13px}
+.steps{max-width:1020px;margin:0 auto;padding:6px 16px;display:flex;gap:6px}
+.steps i{flex:1;height:6px;border-radius:9px;background:var(--ln);transition:.4s}.steps i.on{background:linear-gradient(90deg,var(--pr),var(--pr2))}
+.lbl{max-width:1020px;margin:0 auto;padding:0 16px 8px;color:var(--mut);font-size:13px;font-weight:600}
+.tabs{display:none;max-width:1020px;margin:0 auto;padding:0 16px 8px;gap:8px}
+.tabs button{flex:1;padding:9px;border-radius:10px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font:inherit;font-weight:700}
+.tabs button.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.wrap{max-width:1020px;margin:0 auto;padding:6px 16px 40px;display:grid;grid-template-columns:390px 1fr;gap:24px;align-items:start}
+.phone{background:#fff;color:#1b1630;border-radius:32px;border:8px solid #1b1630;box-shadow:0 24px 60px rgba(108,71,255,.28);min-height:640px;overflow:hidden;position:relative}
+.screen{display:none;padding:18px 16px 20px;animation:in .35s}.screen.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(135deg,var(--pr),var(--pr2));color:#fff;border-radius:20px;padding:16px;margin-bottom:12px}
+.hero h2{margin:4px 0 2px;font-size:20px}.hero p{margin:0;opacity:.92;font-size:14px}
+.c{border:1px solid #e8e4f7;border-radius:16px;padding:12px;margin:10px 0;background:#fff}
+.slot{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.slot b{font-size:16px}.old{text-decoration:line-through;color:#8b86a3}
+button.p,button.g{font:inherit;font-weight:700;border-radius:12px;padding:11px 14px;border:0;cursor:pointer;width:100%;margin-top:8px}
+button.p{background:linear-gradient(90deg,var(--pr),var(--pr2));color:#fff}button.g{background:#efeaff;color:var(--pr)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{border:1px solid #d9d2f7;background:#fff;border-radius:99px;padding:6px 11px;font:inherit;font-size:13px;color:#1b1630;cursor:pointer}
+.chips button.sel{background:var(--pr);color:#fff;border-color:var(--pr)}
+textarea,input[type=number]{width:100%;font:inherit;border:1px solid #d9d2f7;border-radius:12px;padding:10px;color:#1b1630;background:#fff}
+textarea{min-height:84px;resize:vertical}
+.drop{border:2px dashed #cfc6f7;border-radius:14px;padding:14px;text-align:center;color:#6b6684;font-size:13px;cursor:pointer;margin-top:8px}
+.drop img{max-width:100%;max-height:150px;border-radius:10px;display:block;margin:0 auto 6px}
+.wa{background:var(--wab);margin:-18px -16px;min-height:640px;display:flex;flex-direction:column}
+.wah{background:var(--wa);color:#fff;padding:12px 14px;font-weight:700}.wah small{display:block;font-weight:400;opacity:.8}
+.chat{flex:1;padding:12px;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.b{max-width:84%;padding:8px 10px;border-radius:10px;font-size:14px;box-shadow:0 1px 1px rgba(0,0,0,.12);animation:in .3s;white-space:pre-wrap}
+.b.i{background:var(--wi);align-self:flex-start}.b.o{background:var(--wo);align-self:flex-end}
+.b.n{align-self:center;background:#fff3c4;font-size:12px}
+.qr{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 6px}
+.qr button{flex:1 1 auto;background:#fff;border:1px solid #cfd8d3;border-radius:99px;color:#0a7a6a;font:inherit;font-weight:700;padding:8px 12px;cursor:pointer}
+.ctl{padding:10px 12px;background:#f7f5f0;border-top:1px solid #ddd}
+.ctl button{width:100%;border:0;border-radius:12px;padding:11px;font:inherit;font-weight:700;background:#1b1630;color:#fff;cursor:pointer}
+.ctl input{width:100%;border:1px solid #cfd8d3;border-radius:12px;padding:9px;font:inherit;margin-bottom:6px}
+.desk{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:18px}
+.desk h3{margin:0 0 4px}.desk .m{color:var(--mut);font-size:13px;margin:0 0 12px}
+.desk img{max-width:100%;max-height:220px;border-radius:12px}
+.desk .note{background:var(--bg);border-radius:12px;padding:10px;margin:8px 0;white-space:pre-wrap}
+.desk input{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--tx)}
+.desk button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:11px;width:100%;margin-top:8px;background:var(--pr);color:#fff;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,40px);background:#1b1630;color:#fff;padding:10px 16px;border-radius:12px;opacity:0;transition:.3s;z-index:9;max-width:90vw;font-size:14px}.toast.on{opacity:1;transform:translate(-50%,0)}
+.foot{max-width:1020px;margin:0 auto;padding:0 16px 30px;color:var(--mut);font-size:12.5px}
+.ok{color:var(--ok);font-weight:700}
+select{width:100%;font:inherit;font-weight:600;border:1px solid #d9d2f7;border-radius:12px;padding:12px;color:#1b1630;background:#fff;margin-top:6px}
+.wl{font-size:13px;color:#6b6684;margin:14px 2px 0}
+.ai{background:var(--bg);border:1px dashed var(--pr);border-radius:12px;padding:10px;margin:8px 0;font-size:14px}.ai b{color:var(--pr)}.ai ul{margin:4px 0 0 18px;padding:0}
+[hidden]{display:none!important}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}.tabs{display:flex}.wrap.cust .desk,.wrap.pro .phone{display:none}.phone{max-width:420px;margin:0 auto;width:100%}}
+</style>
+</head>
+<body>
+<div class="top"><div class="brand">Repeat Loop</div><div class="pill" id="day">Day 0 of 90</div></div>
+<div class="steps" id="steps"><i></i><i></i><i></i><i></i></div>
+<div class="lbl" id="lbl"></div>
+<div class="tabs"><button id="tc" class="on">Customer phone</button><button id="tp">Pro desk</button></div>
+
+<div class="wrap cust" id="wrap">
+<div class="phone">
+ <section class="screen on" id="sw">
+  <div class="hero" style="padding:26px 18px"><div style="font-size:34px">🏠</div><h2 style="font-size:24px">Welcome to Urban Company</h2><p>Home services, at your doorstep. Pick a service to see how a delay, a quote and a follow-up would work.</p></div>
+  <label for="svc" style="font-weight:700;font-size:14px">Which service do you want to book?</label>
+  <select id="svc"><option value="ac">AC repair &amp; service</option><option value="salon">Salon &amp; spa</option><option value="cleaning">Home cleaning</option><option value="plumbing">Plumbing</option><option value="electrician">Electrician</option><option value="painting">Painting</option><option value="appliance">Appliance repair</option></select>
+  <button class="p" id="start">Continue</button>
+  <p class="wl">Demo: your booking is set up automatically after you choose. Nothing real is booked.</p>
+ </section>
+ <section class="screen" id="s0">
+  <div class="hero"><div>⚠️ Heads-up on your booking</div><h2 id="h0">Your AC service is delayed</h2><p>Your professional is running about 45 minutes behind on an earlier job.</p></div>
+  <div class="c"><div class="slot"><div><small>Original slot</small><br><span class="old" id="o1"></span></div><div style="text-align:right"><small>We have moved it to</small><br><b id="n1"></b></div></div></div>
+  <p style="margin:6px 2px;font-size:14px">Does this new time work for you, or would you rather pick your own?</p>
+  <button class="p" id="acc">Yes, the new slot works</button>
+  <button class="g" id="pick">Pick my own slot</button>
+  <div class="chips" id="chips" hidden></div>
+  <button class="g" id="keep" style="background:transparent;color:#6b6684">Keep original, I can wait</button>
+  <p style="font-size:12px;color:#8b86a3;margin:10px 2px 0">Demo: this booking was set up automatically. Nothing real is booked.</p>
+ </section>
+ <section class="screen" id="s1">
+  <div class="hero"><h2>Tell the pro what’s wrong</h2><p>Add a photo and a note. A person (not a bot) reads it and sends you a price before the visit.</p></div>
+  <div class="chips" id="ex"></div>
+  <textarea id="note" placeholder="e.g. Split AC, water leaking from indoor unit since 2 days"></textarea>
+  <label class="drop" id="drop"><input type="file" id="file" accept="image/*" hidden><span id="dt">📷 Tap to add a photo, or paste an image here</span></label>
+  <button class="p" id="send">Send to the pro</button>
+  <div class="c" id="wait" hidden>⏳ Your note and photo are with the pro. <small style="color:#6b6684">(Open the Pro desk to reply as the pro, or use the demo shortcut.)</small><button class="g" id="auto">Demo shortcut: pro replies now</button></div>
+  <div class="c" id="qc" hidden><b>Quote from your pro</b><div style="font-size:26px;font-weight:800;margin:4px 0" id="qa"></div><div id="qm" style="font-size:13px;color:#6b6684"></div><button class="p" id="qacc">Accept quote and confirm visit</button></div>
+ </section>
+ <section class="screen" id="s2">
+  <div class="wa"><div class="wah">WhatsApp · Home Services (demo)<small>Business account · simulated</small></div>
+  <div class="chat" id="chat"></div><div class="qr" id="qr"></div>
+  <div class="ctl" id="ctl"></div></div>
+ </section>
+</div>
+
+<aside class="desk" id="desk">
+ <h3>Pro desk <span style="font-size:12px;color:var(--mut)">(a real person, not an AI bot)</span></h3>
+ <p class="m">This is what the service professional sees. In the live product this would be their app. Here it is a simulated pro.</p>
+ <div id="de">No request yet. Send a note from the customer phone and it will land here.</div>
+ <div id="dr" hidden><div class="note" id="dn"></div><div class="ai" id="tri" hidden></div><img id="di" alt="Customer photo" hidden><label style="display:block;margin-top:10px;font-weight:700;font-size:13px">Your quote (₹, full amount incl. all charges)</label><input type="number" id="dq" value="1499" min="0"><button id="dsend">Send quote to customer</button></div>
+ <div id="dd" hidden class="ok">Quote sent ✓</div>
+</aside>
+</div>
+<div class="foot">Student prototype for an independent case study. Not affiliated with Urban Company. Everything here is simulated, and AI only reads and suggests while people decide: no booking, no real professionals, no WhatsApp message, no phone numbers. Photos and notes stay in this browser tab and are not stored.</div>
+<div class="toast" id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);
+const st={step:0,slot:"",img:"",note:"",quote:0,day:0,done:false};
+const LB=["1 · Delay alert and reschedule","2 · Photo, note and a person’s quote","3 · WhatsApp check-in after the job","4 · Reminder for the second booking"];
+const dt=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"})};
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2600)}
+function setStep(n){st.step=n;[...$("steps").children].forEach((e,i)=>e.classList.toggle("on",i<=n));$("lbl").textContent=LB[n];$("day").textContent="Day "+st.day+" of 90"}
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id===id))}
+$("o1").textContent="Today, 2–4 PM";$("n1").textContent=dt(1)+", 11 AM–1 PM";st.slot=dt(1)+", 11 AM–1 PM";setStep(0);[...$("steps").children].forEach(e=>e.classList.remove("on"));$("lbl").textContent="Welcome · choose a service";
+const slots=[dt(1)+", 4–6 PM",dt(2)+", 9–11 AM",dt(2)+", 2–4 PM"];
+$("chips").innerHTML=slots.map(s=>`<button>${s}</button>`).join("");
+$("pick").onclick=()=>$("chips").hidden=!$("chips").hidden;
+$("chips").onclick=e=>{if(e.target.tagName!=="BUTTON")return;st.slot=e.target.textContent;toast("You picked "+st.slot+" (simulated rebooking)");goNote()};
+$("acc").onclick=()=>{toast("Rebooked for "+st.slot+" (simulated)");goNote()};
+$("keep").onclick=()=>{st.slot="Today, 2–4 PM (about 45 min late)";toast("Kept. The pro will arrive about 45 min late.");goNote()};
+function goNote(){setTimeout(()=>{show("s1");setStep(1)},600)}
+const SV={
+ac:{lbl:"AC repair & service",d:"AC service",ph:"Split AC, water leaking from indoor unit since 2 days",q:1499,q1:"Is it cooling well?",ex:["Water leaking from indoor unit","Not cooling, makes loud noise","Remote works but AC won’t switch on"],next:["🧼 Bathroom deep clean","💧 Water purifier service","🐜 Pest control"]},
+salon:{lbl:"Salon & spa",d:"spa service",ph:"Sensitive skin, please avoid strong fragrance",q:1299,q1:"Did you enjoy the session?",ex:["Sensitive skin, no strong fragrance","Add a head massage","Prefer a quiet, relaxing session"],next:["💇 Haircut & grooming","💅 Manicure & pedicure","💆 Facial or cleanup"]},
+cleaning:{lbl:"Home cleaning",d:"home cleaning",ph:"3 BHK, kitchen has heavy grease",q:2199,q1:"Does the home feel spotless?",ex:["Kitchen has heavy grease","Sofa and carpet need cleaning too","Bathrooms have hard-water stains"],next:["🛋️ Sofa & carpet shampoo","🍳 Kitchen chimney clean","🧼 Repeat deep clean"]},
+plumbing:{lbl:"Plumbing",d:"plumbing visit",ph:"Tap leaking under the kitchen sink",q:599,q1:"Is the leak fixed?",ex:["Tap leaking under the sink","Low water pressure in bathroom","Drain is blocked"],next:["🚿 Water tank cleaning","⚡ Electrical safety check","🐜 Pest control"]},
+electrician:{lbl:"Electrician",d:"electrician visit",ph:"Switchboard sparks when I turn on the fan",q:499,q1:"Is everything working safely?",ex:["Switchboard sparks","Fan or light not working","MCB keeps tripping"],next:["🔌 Full wiring safety check","❄️ AC service before summer","💧 Water purifier service"]},
+painting:{lbl:"Painting",d:"painting job",ph:"Two bedrooms, damp patch on one wall",q:8999,q1:"Are you happy with the finish?",ex:["Two bedrooms, fresh coat","Damp patch on one wall","Touch-up on the living room"],next:["🧹 Post-paint deep clean","🛋️ Furniture polish","🐜 Pest control"]},
+appliance:{lbl:"Appliance repair",d:"appliance repair",ph:"Washing machine stops mid-cycle",q:699,q1:"Is it working normally again?",ex:["Washing machine stops mid-cycle","Fridge not cooling","Microwave won’t heat"],next:["❄️ AC service","💧 Water purifier service","🧺 Washing machine descaling"]}};
+st.sv="ac";
+function renderEx(){const ex=$("ex");ex.innerHTML="";SV[st.sv].ex.forEach(t=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>{$("note").value=t};ex.appendChild(b)})}
+$("start").onclick=()=>{st.sv=$("svc").value;const v=SV[st.sv];$("h0").textContent="Your "+v.d+" is delayed";$("note").placeholder="e.g. "+v.ph;$("dq").value=v.q;renderEx();toast("Booking set up for "+v.lbl+" (simulated)");show("s0");setStep(0)};
+renderEx();
+function setImg(f){if(!f||!f.type.startsWith("image/"))return;const r=new FileReader();r.onload=()=>{st.img=r.result;$("dt").innerHTML="";const i=document.createElement("img");i.src=st.img;i.alt="Your photo";$("dt").appendChild(i);$("dt").append("Photo added. Tap to change.")};r.readAsDataURL(f)}
+$("file").onchange=e=>setImg(e.target.files[0]);
+document.addEventListener("paste",e=>{if(st.step!==1)return;for(const it of e.clipboardData.items)if(it.type.startsWith("image/")){setImg(it.getAsFile());toast("Image pasted");break}});
+$("send").onclick=()=>{
+ const n=$("note").value.trim();if(!n&&!st.img){toast("Add a note or a photo first");return}
+ st.note=n||"(photo only)";$("dn").textContent=st.note;const di=$("di");if(st.img){di.src=st.img;di.hidden=false}else di.hidden=true;
+ $("de").hidden=true;$("dd").hidden=true;$("dr").hidden=false;$("send").hidden=true;$("wait").hidden=false;toast("Sent. A person at the pro desk will read it.");triage();
+ if(innerWidth<=900)toast("Sent. Open the Pro desk tab to reply as the pro.");
+};
+function sendQuote(v){
+ st.quote=v;$("dr").hidden=true;$("dd").hidden=false;$("wait").hidden=true;$("qc").hidden=false;
+ $("qa").textContent="₹"+v.toLocaleString("en-IN");$("qm").textContent="Full amount payable, shown before you confirm. Reviewed from your note"+(st.img?" and photo":"")+". Visit: "+st.slot+".";
+ showTab("cust");toast("Quote received from your pro");
+}
+$("dsend").onclick=()=>{const v=+$("dq").value;if(!v){toast("Enter a price");return}sendQuote(v)};
+$("auto").onclick=()=>sendQuote(+$("dq").value||1499);
+$("qacc").onclick=()=>{toast("Visit confirmed (simulated)");setTimeout(startChat,500)};
+function bub(t,c){const d=document.createElement("div");d.className="b "+c;d.textContent=t;$("chat").appendChild(d);d.scrollIntoView({block:"end"});return d}
+function qr(list){const q=$("qr");q.innerHTML="";list.forEach(([l,f])=>{const b=document.createElement("button");b.textContent=l;b.onclick=()=>{q.innerHTML="";f()};q.appendChild(b)})}
+function ctl(label,f){const c=$("ctl");c.innerHTML="";if(!label)return;const b=document.createElement("button");b.textContent=label;b.onclick=()=>{c.innerHTML="";f()};c.appendChild(b)}
+function startChat(){show("s2");setStep(2);$("chat").innerHTML="";
+ bub("Demo: the visit has happened","n");
+ bub("✅ Your "+SV[st.sv].d+" is complete.\nInvoice: ₹"+st.quote.toLocaleString("en-IN")+" (same as your accepted quote).\nThanks for choosing us!","i");
+ ctl("⏩ Skip to the next day",day1)}
+const LGN={en:"English",te:"Telugu",hi:"Hindi"};
+const T={
+en:{hi:d=>"Hi! Quick check-in on your "+d+" yesterday. How did it go, and did the final bill match your quote?",good:"👍 All good",off:"⚠️ Something’s off",glad:"Glad to hear it! We’ll remind you when your next service is due.",sorry:"Sorry about that. Tell us what happened and a person will reply within 2 hours.",ph:"Type what went wrong (any language)",send:"Send",read:"Reading your message…",ack:(s,c,p)=>"Thanks, I’ve noted: "+s+"\nType: "+c+" · Priority: "+p+"\nTicket #DEMO-1042 is with a person, who will reply within 2 hours. (Simulated)"},
+te:{hi:d=>"నమస్కారం! నిన్నటి మీ "+d+" ఎలా జరిగింది? చివరి బిల్లు మీ కోట్‌కు సరిపోయిందా?",good:"👍 అంతా బాగుంది",off:"⚠️ ఏదో సమస్య ఉంది",glad:"సంతోషం! మీ తదుపరి సర్వీస్ సమయం వచ్చినప్పుడు మేము గుర్తు చేస్తాం.",sorry:"క్షమించండి. ఏం జరిగిందో చెప్పండి, 2 గంటల్లో ఒక వ్యక్తి మీకు సమాధానం ఇస్తారు.",ph:"ఏం జరిగిందో టైప్ చేయండి (ఏ భాషలోనైనా)",send:"పంపండి",read:"మీ సందేశం చదువుతున్నాం…",ack:(s,c,p)=>"ధన్యవాదాలు. మీరు చెప్పింది: "+s+"\nరకం: "+c+" · ప్రాధాన్యత: "+p+"\nటికెట్ #DEMO-1042 ఒక వ్యక్తికి అందింది, 2 గంటల్లో సమాధానం వస్తుంది. (డెమో)"},
+hi:{hi:d=>"नमस्ते! कल की आपकी "+d+" कैसी रही? क्या फाइनल बिल आपके कोट के बराबर आया?",good:"👍 सब ठीक है",off:"⚠️ कुछ गड़बड़ है",glad:"यह सुनकर अच्छा लगा! अगली सर्विस का समय होने पर हम आपको याद दिलाएंगे।",sorry:"माफ़ कीजिए। बताइए क्या हुआ, एक व्यक्ति 2 घंटे में जवाब देगा।",ph:"क्या हुआ, लिखिए (किसी भी भाषा में)",send:"भेजें",read:"आपका संदेश पढ़ रहे हैं…",ack:(s,c,p)=>"धन्यवाद। आपने बताया: "+s+"\nप्रकार: "+c+" · प्राथमिकता: "+p+"\nटिकट #DEMO-1042 एक व्यक्ति के पास है, 2 घंटे में जवाब मिलेगा। (डेमो)"}};
+let LG="en";
+function day1(){
+ st.day=1;setStep(2);bub("Next day","n");$("day").textContent="Day 1 of 90";
+ const ck=bub("","i"),lc=$("ctl");lc.innerHTML="";
+ const lb=document.createElement("label");lb.style.cssText="display:block;font-size:12px;margin-bottom:4px;color:#555";lb.textContent="Which language do you want to chat in? · మీరు ఏ భాషలో మాట్లాడాలి? · आप किस भाषा में बात करना चाहेंगे?";
+ const sel=document.createElement("select");sel.style.marginTop="0";[["en","English"],["te","తెలుగు"],["hi","हिन्दी"]].forEach(([v,l])=>{const o=document.createElement("option");o.value=v;o.textContent=l;sel.appendChild(o)});sel.value=LG;
+ lc.appendChild(lb);lc.appendChild(sel);
+ const draw=()=>{const t=T[LG];ck.textContent=t.hi(SV[st.sv].d);qr([[t.good,good],[t.off,off]])};
+ sel.onchange=()=>{LG=sel.value;draw()};
+ function good(){lc.innerHTML="";bub(T[LG].good,"o");setTimeout(()=>{bub(T[LG].glad,"i");ctl("⏩ Skip ahead 30 days",day30)},600)}
+ function off(){lc.innerHTML="";const t=T[LG];bub(t.off,"o");setTimeout(()=>{bub(t.sorry,"i");
+  const inp=document.createElement("input");inp.placeholder=t.ph;lc.appendChild(inp);const bt=document.createElement("button");bt.textContent=t.send;
+  bt.onclick=()=>{const v=inp.value.trim();if(!v)return;bub(v,"o");lc.innerHTML="";const w=bub(t.read,"n");
+   complaint(v,LGN[LG]).then(r=>{w.remove();bub(t.ack(r.summary,r.cat,r.pri),"i");bub("Support person sees: “"+v+"”\nEnglish summary: "+(r.en||r.summary)+"\nType: "+r.cat+" · Priority: "+r.pri,"n");ctl("⏩ Skip ahead 30 days",day30)})};
+  lc.appendChild(bt)},600)}
+ draw()}
+function day30(){st.day=31;setStep(3);$("day").textContent="Day 31 of 90";bub("30 days later","n");
+ bub("Hi! It’s been 30 days since your "+SV[st.sv].d+" ✨\nHomes like yours often book these next. Want us to set one up with the same professional?","i");
+ const w=bub("Finding what suits you…","n");nextPicks().then(p=>{w.remove();bub(p.why,"i");qr(p.list.map(s=>[s,()=>fin(s)]))})}
+function fin(s){bub(s,"o");setTimeout(()=>{bub("Done ✅ "+s+" is set for "+dt(3)+", 11 AM–1 PM. (Demo: nothing real was booked.)","i");
+ const c=$("ctl");c.innerHTML='<div class="ok" style="margin-bottom:8px">2nd booking on Day 31 ✓ counts toward the 90-day repeat rate</div>';const b=document.createElement("button");b.textContent="↺ Restart the demo";b.onclick=()=>location.reload();c.appendChild(b)},600)}
+function showTab(t){$("wrap").className="wrap "+t;$("tc").classList.toggle("on",t==="cust");$("tp").classList.toggle("on",t==="pro")}
+async function aiJson(p){return await Promise.race([fetch("/api/ai",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:p})}).then(x=>{if(!x.ok)throw 0;return x.json()}),new Promise((_,j)=>setTimeout(j,20000))])}
+async function triage(){
+ const t=$("tri");t.hidden=false;t.textContent="✨ AI is reading the note…";const v=SV[st.sv];
+ let r=null,by="rules";
+ try{r=await aiJson("You help a home-services professional prepare for a visit. Service: "+v.lbl+". Customer note: "+JSON.stringify(st.note)+". A photo is "+(st.img?"attached":"not attached")+". Return ONLY JSON {\"summary\":\"one plain sentence\",\"urgency\":\"Low|Normal|High\",\"safety\":\"short safety warning or empty string\",\"ask\":[\"up to 2 short questions to ask the customer\"]}. Do not give a price.");by="AI"}catch(e){}
+ if(!r||!r.summary)r={summary:st.note,urgency:/leak|spark|short|burn|gas|shock/i.test(st.note)?"High":"Normal",safety:"",ask:["Since when has this been happening?","Is it safe to keep using it until the visit?"]};
+ t.textContent="";const h=document.createElement("b");h.textContent="✨ Triage ("+by+") · a suggestion, you decide the price";t.appendChild(h);
+ const d=document.createElement("div");d.textContent=r.summary+" · Urgency: "+r.urgency;t.appendChild(d);
+ if(r.safety){const x=document.createElement("div");x.textContent="⚠️ "+r.safety;t.appendChild(x)}
+ const u=document.createElement("ul");(r.ask||[]).slice(0,2).forEach(q=>{const l=document.createElement("li");l.textContent=q;u.appendChild(l)});t.appendChild(u)}
+async function complaint(v,lg){
+ try{const r=await aiJson("A customer of a home-services app wrote this (English or Hinglish) about a "+SV[st.sv].d+": "+JSON.stringify(v)+". Return ONLY JSON {\"summary\":\"one calm sentence written in "+(lg||"English")+"\",\"en\":\"the same sentence in English\",\"cat\":\"Delay|Charges|Quality|Support|Safety|Other\",\"pri\":\"Normal|High\"}. Use High for safety risk, anger or a repeated problem.");if(r&&r.summary)return r}catch(e){}
+ const k=/late|delay|der|ghante|ఆలస్యం|देर/i.test(v)?"Delay":/bill|charge|extra|zyada|బిల్లు|ఎక్కువ|बिल|ज्यादा/i.test(v)?"Charges":/quality|not done|bad|leak|still|బాగాలేదు|లీక్|खराब/i.test(v)?"Quality":"Other";
+ return{summary:v.slice(0,90),en:v.slice(0,90),cat:k,pri:/spark|shock|unsafe|angry|again|phir/i.test(v)?"High":"Normal"}}
+async function nextPicks(){
+ const all=[...new Set(Object.values(SV).flatMap(x=>x.next))],fb=SV[st.sv].next;
+ try{const r=await aiJson("A first-time customer in a tier 2/3 Indian city just had a "+SV[st.sv].d+". Their note was: "+JSON.stringify(st.note)+". Pick the 3 best next services for them from this exact list: "+JSON.stringify(all)+". Return ONLY JSON {\"picks\":[{\"label\":\"exact label from the list\",\"why\":\"under 12 words\"}]}.");
+  const ok=(r.picks||[]).filter(p=>all.includes(p.label)).slice(0,3);
+  if(ok.length)return{list:ok.map(p=>p.label),why:"✨ Picked for you:\n"+ok.map(p=>"• "+p.label.replace(/^\S+\s/,"")+": "+p.why).join("\n")}}catch(e){}
+ return{list:fb,why:"Tap one and we’ll set it up with the same professional."}}
+$("tc").onclick=()=>showTab("cust");$("tp").onclick=()=>showTab("pro");
+</script>
+</body>
+</html>
